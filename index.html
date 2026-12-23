@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>😂 អាល់ប៊ុម Meme កប់ៗ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08090f;
+      --card: rgba(20, 23, 36, 0.88);
+      --card-border: rgba(255, 204, 0, 0.28);
+      --text: #ffffff;
+      --muted: #a6b0c3;
+      --yellow: #ffcc00;
+      --pink: #ff2e88;
+      --cyan: #00e5ff;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 80px;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 46, 136, 0.22), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(0, 229, 255, 0.20), transparent 35%),
+        radial-gradient(circle at 50% 85%, rgba(255, 204, 0, 0.16), transparent 40%),
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    /* Emoji Meme អណ្តែតលើ Background */
+    .bg-memes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-memes span {
+      position: absolute;
+      font-size: 38px;
+      opacity: 0.12;
+      animation: floatMeme 9s ease-in-out infinite;
+      user-select: none;
+    }
+    @keyframes floatMeme {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-18px) rotate(8deg); }
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 9, 15, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 17px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--yellow), var(--pink), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+    .nav-btns { display: flex; gap: 8px; }
+    .tab-btn {
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--yellow), #ff9900);
+      color: #111;
+      border-color: transparent;
+      box-shadow: 0 0 14px rgba(255, 204, 0, 0.45);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 14px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(20, 23, 36, 0.6);
+      border: 1px solid rgba(255,255,255,0.10);
+      backdrop-filter: blur(8px);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 25px;
+      color: var(--yellow);
+      text-shadow: 0 2px 14px rgba(255, 204, 0, 0.35);
+    }
+    .sub {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ប្រអប់រូបថត Meme (Best Photo Box) */
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .meme-box {
+      position: relative;
+      background: var(--card);
+      border-radius: 22px;
+      padding: 10px;
+      border: 1.5px solid var(--card-border);
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255,255,255,0.04) inset;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .meme-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(0,0,0,0.65), 0 0 18px rgba(255, 204, 0, 0.2);
+    }
+    .img-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #050608;
+      cursor: pointer;
+    }
+    .img-frame img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      display: block;
+    }
+    .badge-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 204, 0, 0.6);
+      color: var(--yellow);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .caption-bar {
+      padding: 12px 8px 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.45;
+      text-align: center;
+    }
+    .box-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px 4px;
+      gap: 8px;
+    }
+    .like-btn {
+      background: rgba(255, 46, 136, 0.14);
+      border: 1px solid rgba(255, 46, 136, 0.4);
+      color: #ff80b5;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .time-text {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Admin Panel */
+    .hidden { display: none !important; }
+    .admin-panel {
+      background: var(--card);
+      border: 1.5px solid rgba(0, 229, 255, 0.35);
+      border-radius: 22px;
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+    .input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+    .input:focus { border-color: var(--yellow); }
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--yellow), #ff9900);
+      color: #111;
+      box-shadow: 0 6px 18px rgba(255, 204, 0, 0.3);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .btn-danger {
+      background: rgba(255, 77, 109, 0.18);
+      color: #ff859b;
+      border: 1px solid rgba(255, 77, 109, 0.5);
+    }
+    .btn-sm { padding: 8px 14px; font-size: 13px; width: 100%; }
+    input[type="file"] { display: none; }
+
+    .empty {
+      text-align: center;
+      padding: 46px 18px;
+      color: var(--muted);
+      background: rgba(20, 23, 36, 0.65);
+      border: 1.5px dashed rgba(255, 204, 0, 0.35);
+      border-radius: 20px;
+      font-size: 15px;
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      backdrop-filter: blur(8px);
+    }
+    .modal.show { display: flex; }
+    .modal-box {
+      background: #141826;
+      border: 1.5px solid rgba(255, 204, 0, 0.4);
+      border-radius: 22px;
+      padding: 24px;
+      width: 100%;
+      max-width: 360px;
+      display: grid;
+      gap: 12px;
+      text-align: center;
+    }
+    .zoom-img {
+      max-width: 96vw;
+      max-height: 82vh;
+      border-radius: 14px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Meme Emojis -->
+  <div class="bg-memes" aria-hidden="true">
+    <span style="top:10%; left:6%; animation-delay:0s;">😂</span>
+    <span style="top:22%; right:8%; animation-delay:1.5s;">💀</span>
+    <span style="top:46%; left:4%; animation-delay:2.8s;">🤣</span>
+    <span style="top:64%; right:6%; animation-delay:0.7s;">🔥</span>
+    <span style="top:80%; left:10%; animation-delay:3.2s;">😭</span>
+    <span style="top:88%; right:14%; animation-delay:1.9s;">🤡</span>
+  </div>
+
+  <!-- Top Bar -->
+  <nav class="topbar">
+    <div class="brand">😂 Meme Hub</div>
+    <div class="nav-btns">
+      <button id="btnOpt1" class="tab-btn active" onclick="showOption1()">មើលរូប (All)</button>
+      <button id="btnOpt2" class="tab-btn" onclick="clickJoin()">🔒 Join (Me)</button>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <!-- OPTION 1: Public Feed -->
+    <section id="option1View">
+      <header>
+        <h1>😂 អាល់ប៊ុម Meme មិត្តភក្តិ</h1>
+        <p class="sub">អូសចុះក្រោមដើម្បីមើលរូប Meme កប់ៗ • ចុចលើរូបដើម្បីមើលធំ</p>
+      </header>
+      <div id="publicFeed" class="feed">
+        <div class="empty">កំពុងទាញរូប Meme...</div>
+      </div>
+    </section>
+
+    <!-- OPTION 2: Admin Only -->
+    <section id="option2View" class="hidden">
+      <header>
+        <h1>⚙️ គ្រប់គ្រងរូប (Admin)</h1>
+        <p class="sub">Upload រូបពី iPhone ភ្លាមៗ មិត្តភក្តិឃើញទាំងអស់</p>
+      </header>
+
+      <div class="admin-panel">
+        <input id="captionInput" class="input" type="text" placeholder="វាយអក្សរ Meme នៅទីនេះ (ទុកទំនេរក៏បាន)..." />
+        <label class="btn btn-primary" for="fileInput" id="uploadLabel">📷 + Upload រូបថត Meme ថ្មី</label>
+        <input id="fileInput" type="file" accept="image/*" />
+        <button class="btn btn-danger" onclick="logoutAdmin()">🔒 ចាកចេញពី Admin</button>
+      </div>
+
+      <div id="adminFeed" class="feed"></div>
+    </section>
+  </div>
+
+  <!-- Password Modal -->
+  <div id="pwModal" class="modal">
+    <div class="modal-box">
+      <h2 style="margin:0; color:var(--yellow);">🔒 វាយ Password</h2>
+      <p style="margin:0; font-size:13px; color:var(--muted);">សម្រាប់តែម្ចាស់គេហទំព័របន្ថែមរូបប៉ុណ្ណោះ</p>
+      <input id="pwInput" class="input" type="password" placeholder="បញ្ចូល Password..." />
+      <div id="pwError" style="color:#ff6b81; font-size:13px; display:none;">Password មិនត្រឹមត្រូវទេ!</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-ghost" style="flex:1;" onclick="closePwModal()">បោះបង់</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="checkPassword()">ចូល</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Image Zoom Modal -->
+  <div id="zoomModal" class="modal" onclick="closeZoom()">
+    <img id="zoomImg" class="zoom-img" src="" alt="Full Meme" />
+  </div>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    // ↓↓↓ ដូរតម្លៃទាំង ៣ នេះ ↓↓↓
+    const ADMIN_PASSWORD = "1234";
+    const SUPABASE_URL = "PASTE_YOUR_SUPABASE_URL";
+    const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY";
+    const BUCKET = "memes";
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let isAdmin = false;
+
+    window.showOption1 = () => {
+      document.getElementById("option1View").classList.remove("hidden");
+      document.getElementById("option2View").classList.add("hidden");
+      document.getElementById("btnOpt1").classList.add("active");
+      document.getElementById("btnOpt2").classList.remove("active");
+    };
+
+    window.clickJoin = () => {
+      if (isAdmin) return openOption2();
+      document.getElementById("pwInput").value = "";
+      document.getElementById("pwError").style.display = "none";
+      document.getElementById("pwModal").classList.add("show");
+    };
+
+    window.closePwModal = () => document.getElementById("pwModal").classList.remove("show");
+
+    window.checkPassword = () => {
+      if (document.getElementById("pwInput").value === ADMIN_PASSWORD) {
+        isAdmin = true;
+        closePwModal();
+        openOption2();
+      } else {
+        document.getElementById("pwError").style.display = "block";
+      }
+    };
+
+    function openOption2() {
+      document.getElementById("option1View").classList.add("hidden");
+      document.getElementById("option2View").classList.remove("hidden");
+      document.getElementById("btnOpt1").classList.remove("active");
+      document.getElementById("btnOpt2").classList.add("active");
+    }
+
+    window.logoutAdmin = () => { isAdmin = false; showOption1(); };
+
+    window.openZoom = (url) => {
+      document.getElementById("zoomImg").src = url;
+      document.getElementById("zoomModal").classList.add("show");
+    };
+    window.closeZoom = () => document.getElementById("zoomModal").classList.remove("show");
+
+    window.localLike = (btn) => {
+      const span = btn.querySelector("span");
+      span.textContent = Number(span.textContent) + 1;
+    };
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+
+    function formatDate(d) {
+      try {
+        return new Date(d).toLocaleDateString("km-KH", { month: "short", day: "numeric" });
+      } catch { return ""; }
+    }
+
+    async function loadMemes() {
+      const pub = document.getElementById("publicFeed");
+      const adm = document.getElementById("adminFeed");
+
+      const { data, error } = await supabase
+        .from("memes")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        pub.innerHTML = `<div class="empty">សូមបញ្ចូល SUPABASE_URL និង SUPABASE_ANON_KEY ឲ្យត្រឹមត្រូវ!<br><small>${escapeHtml(error.message)}</small></div>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        pub.innerHTML = '<div class="empty">មិនទាន់មានរូប Meme នៅឡើយទេ 😅</div>';
+        adm.innerHTML = '<div class="empty">មិនទាន់មានរូបទេ។ ចុចប៊ូតុងពណ៌លឿងខាងលើដើម្បី Upload!</div>';
+        return;
+      }
+
+      pub.innerHTML = data.map((item, idx) => `
+        <article class="meme-box">
+          <div class="img-frame" onclick="window.openZoom('${item.image_url}')">
+            <span class="badge-top">🔥 MEME #${data.length - idx}</span>
+            <img src="${item.image_url}" alt="Meme" loading="lazy" />
+          </div>
+          ${item.caption ? `<div class="caption-bar">${escapeHtml(item.caption)}</div>` : ""}
+          <div class="box-footer">
+            <button class="like-btn" onclick="window.localLike(this)">😂 Haha <span>0</span></button>
+            <span class="time-text">${formatDate(item.created_at)}</span>
+          </div>
+        </article>
+      `).join("");
+
+      adm.innerHTML = data.map((item) => `
+        <article class="meme-box">
+          <div class="img-frame" onclick="window.openZoom('${item.image_url}')">
+            <img src="${item.image_url}" alt="Meme" loading="lazy" />
+          </div>
+          ${item.caption ? `<div class="caption-bar">${escapeHtml(item.caption)}</div>` : ""}
+          <div class="box-footer">
+            <button class="btn btn-danger btn-sm" onclick="window.deleteMeme('${item.id}', '${item.image_path}')">🗑️ លុបរូបនេះ</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("fileInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const label = document.getElementById("uploadLabel");
+      const caption = document.getElementById("captionInput").value.trim();
+      label.textContent = "⏳ កំពុង Upload...";
+
+      try {
+        const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+        const filePath = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+        const { error: upErr } = await supabase.storage
+          .from(BUCKET)
+          .upload(filePath, file, { cacheControl: "3600", upsert: false });
+        if (upErr) throw upErr;
+
+        const { data: urlData } = supabase.storage.from(BUCKET).getPublicUrl(filePath);
+        const { error: dbErr } = await supabase
+          .from("memes")
+          .insert([{ caption, image_url: urlData.publicUrl, image_path: filePath }]);
+        if (dbErr) throw dbErr;
+
+        document.getElementById("captionInput").value = "";
+        await loadMemes();
+      } catch (err) {
+        alert("Upload បរាជ័យ៖ " + err.message);
+      } finally {
+        label.textContent = "📷 + Upload រូបថត Meme ថ្មី";
+        e.target.value = "";
+      }
+    });
+
+    window.deleteMeme = async (id, path) => {
+      if (!confirm("តើអ្នកចង់លុបរូប Meme នេះមែនទេ?")) return;
+      try {
+        if (path) await supabase.storage.from(BUCKET).remove([path]);
+        const { error } = await supabase.from("memes").delete().eq("id", id);
+        if (error) throw error;
+        await loadMemes();
+      } catch (err) {
+        alert("លុបបរាជ័យ៖ " + err.message);
+      }
+    };
+
+    loadMemes();
+  </script>
+</body>
+</html>
